@@ -7,14 +7,14 @@ class FaBuNode(Node):
     def __init__(self):
         super().__init__("fa_bu_node")
         self.pub = self.create_publisher(String, "/yyds", 10)
-        self.timer = self.create_timer(1.0, self.dingshi_hanshu)    #创建发布者和定时器
+        self.timer = self.create_timer(1.0, self.dingshi_hanshu)    #创建发布者、计时器
 
         self.count = 0
 
     def dingshi_hanshu(self):
         msg = String()
         msg.data = f"发送消息：{self.count}"    #发出去的内容
-        self.pub.publish(msg)
+        self.pub.publish(msg)       #发
         self.get_logger().info(f"已经发出：{msg.data}")
         self.count += 1
 
